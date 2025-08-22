@@ -16,5 +16,10 @@ Route::middleware('auth')->group(function () {
     Route::put('blogs/category/{id}', [CategoryController::class, 'update'])->name('blogs.category.update');
     Route::delete('blogs/category/{id}', [CategoryController::class, 'destroy'])->name('blogs.category.destroy');
 
-    Route::get('blogs/news', [NewsController::class, 'index'])->name('blogs.news.index');
+    
+
+    Route::prefix('blogs/news')->name('blogs.news.')->group(function () {
+    Route::get('/', [NewsController::class, 'index'])->name('index');
+    Route::get('/create', [NewsController::class, 'create'])->name('create');
+});
 });

@@ -21,4 +21,17 @@ class NewsController extends Controller
             'blogs' => [], // Replace with actual blogs data
         ]);
     }
+
+    public function create(Request $request): Response
+    {
+        return Inertia::render('blogs/news/Create', [
+            'form_type' => 'create',
+        ]);
+    }
+
+    public function store(Request $request): Response
+    {
+        // Validate and store the category
+        return redirect()->route('blogs.news.index');
+    }
 }

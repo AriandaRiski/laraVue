@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Admin\Blogs\News;
+namespace App\Http\Controllers\Api\Blogs;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blogs\NewsStoreRequest;
@@ -20,7 +20,39 @@ class NewsApiController extends Controller
     public function index(Request $request)
     {
         // request page, limit and offset for pagination
-        return [];
+        $limit = $request->has('limitPage') ? $request->get('limitPage') : 10;
+
+        $tahun =  $request->has('filter.tahun') ? $request->filter['tahun'] : null;
+
+        $keyword =  $request->has('filter.search') ? $request->filter['search'] : null;
+        $status =  $request->has('filter.status') ? $request->filter['status'] : null;
+        $statusValue =  $request->has('filter.statusValue') ? $request->filter['statusValue'] : null;
+
+        $orderColumn = $request->order_column ?? 'order_category';
+        $orderDirection = $request->order_direction ?? 'asc';
+
+        if (! in_array($orderColumn, ['id', 'name', 'created_at'])) {
+            $orderColumn = 'created_at';
+        }
+        if (! in_array($orderDirection, ['asc', 'desc'])) {
+            $orderDirection = 'asc';
+        }
+
+        $blogsNews = News::with('category')
+            ->orderBy($orderColumn, $orderDirection);
+
+        if ($tahun)
+            $blogsNews->whereYear('created_at', $tahun);
+
+        if ($status && $statusValue !== null)
+            $blogsNews->where('status', $statusValue);
+
+        if ($keyword)
+            $blogsNews->where(function ($query) use ($keyword) {
+                $query->where('name', 'like', '%' . $keyword . '%')
+                    ->orWhere('description', 'like', '%' . $keyword . '%');
+            });
+        return NewsResource::collection($blogsNews->paginate($limit));
     }
 
     /**
@@ -69,7 +101,7 @@ class NewsApiController extends Controller
     public function edit(News $news)
     {
         return response([
-            'data' => new NewsResource($news->load('category')->append('default_image','tags_explode')),
+            'data' => new NewsResource($news->load('category')->append('default_image', 'tags_explode')),
             'lists' => [
                 'categories' => $this->getCategories(),
             ],
