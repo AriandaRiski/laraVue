@@ -13,7 +13,7 @@ An online examination platform built with **Laravel** and **Vue.js** for BPMA.
 ## Requirements
 - PHP 8.2+
 - Composer
-- Node.js & npm
+- Node.js & npm using node v22+ (npm v10+)
 - SQLite/MySQL/PostgreSQL
 
 ## Installation
