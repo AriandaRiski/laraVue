@@ -1,7 +1,4 @@
 
-# BPMA Exam Platform
-
-An online examination platform built with **Laravel** and **Vue.js** for BPMA.
 
 ## Features
 - Modern SPA with Vue 3 and TypeScript
@@ -42,7 +39,7 @@ An online examination platform built with **Laravel** and **Vue.js** for BPMA.
 
 6. **Run database migrations**
 	```bash
-	php artisan migrate
+	php artisan migrate:fresh --seed
 	```
 
 
