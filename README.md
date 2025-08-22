@@ -39,11 +39,20 @@ An online examination platform built with **Laravel** and **Vue.js** for BPMA.
 	```bash
 	php artisan key:generate
 	```
-6. **Link storage**
+
+6. **Run database migrations**
+	```bash
+	php artisan migrate
+	```
+
+
+7. **Link storage**
 	```bash
 	php artisan storage:link
 	```
-7. **Run development server**
+   
+
+8. **Run development server**
 	```bash
 	composer run dev
 	```
